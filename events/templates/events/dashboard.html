@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">📊 Dashboard</h2>
+
+<div class="row">
+
+    <!-- Mes événements -->
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                Mes événements créés
+            </div>
+            <div class="card-body">
+                {% if my_events %}
+                    <ul class="list-group">
+                        {% for e in my_events %}
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>{{ e.title }}</span>
+                            <span>
+                                {% if e.validated %}
+                                    <span class="badge bg-success">Validé</span>
+                                {% else %}
+                                    <span class="badge bg-warning">En attente</span>
+                                {% endif %}
+                            </span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Vous n’avez créé aucun événement.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Mes inscriptions -->
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                Mes inscriptions
+            </div>
+            <div class="card-body">
+                {% if my_registrations %}
+                    <ul class="list-group">
+                        {% for r in my_registrations %}
+                        <li class="list-group-item">{{ r.event.title }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Aucune inscription enregistrée.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

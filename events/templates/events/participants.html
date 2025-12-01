@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Participants{% endblock %}
+{% block content %}
+
+<h2>👥 Participants – {{ event.title }}</h2>
+
+<table class="table table-striped mt-4 shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Date d’inscription</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in participants %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.user.get_full_name|default:p.user.username }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>{{ p.created_at|date:"d/m/Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">Aucun participant</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'events:event_detail' event.id %}" class="btn btn-secondary">Retour</a>
+
+{% endblock %}

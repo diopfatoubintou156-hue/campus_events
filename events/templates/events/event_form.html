@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Créer / Modifier un événement{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h2 class="mb-4">
+            {% if create %}Créer un événement{% elif edit %}Modifier l'événement{% endif %}
+        </h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="btn btn-success">Enregistrer</button>
+            <a class="btn btn-secondary" href="{% url 'events:event_list' %}">Annuler</a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

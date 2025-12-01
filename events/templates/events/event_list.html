@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Liste des événements{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">📅 Événements disponibles</h2>
+
+<!-- Bouton ajouter -->
+<div class="mb-3">
+    <a href="{% url 'events:event_create' %}" class="btn btn-primary">➕ Créer un événement</a>
+</div>
+
+<!-- Cards -->
+<div class="row">
+    {% for e in events %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ e.title }}</h5>
+                <p class="card-text">
+                    <strong>Date :</strong> {{ e.date|date:"d/m/Y H:i" }} <br>
+                    <strong>Lieu :</strong> {{ e.location }} <br>
+                    {% if e.category %}
+                    <span class="badge bg-secondary">{{ e.category.name }}</span>
+                    {% endif %}
+                </p>
+                <a href="{% url 'events:event_detail' e.id %}" class="btn btn-outline-primary w-100">
+                    Voir plus
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Aucun événement pour le moment.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

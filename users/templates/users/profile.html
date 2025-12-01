@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm p-4">
+    <h3>👤 Mon Profil</h3>
+
+    <p><strong>Nom d’utilisateur :</strong> {{ user.username }}</p>
+    <p><strong>Email :</strong> {{ user.email|default:"Non renseigné" }}</p>
+
+    <a href="{% url 'events:dashboard' %}" class="btn btn-primary mt-3">Accéder au dashboard</a>
+</div>
+
+{% endblock %}
